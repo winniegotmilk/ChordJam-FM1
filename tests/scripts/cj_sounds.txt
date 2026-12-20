@@ -1,0 +1,11 @@
+# each chord sound for 4 s with the band (bass and drums muted): keys, pad, pluck, organ, synth
+200 btn 11
+300 btn 2
+400 enc 2 -4
+500 btn 12
+4500 btn 4
+8500 btn 4
+12500 btn 4
+16500 btn 4
+20500 btn 12
+21500 end

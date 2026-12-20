@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Chord Jam: the app's own icon, a jar of jam that sings (see LICENSING.md) -->
+  <rect width="512" height="512" rx="112" fill="#fff8e9"/>
+  <g fill="none" stroke="#294c59" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M164 146 Q146 158 145 183 L136 356 Q132 392 166 404 Q253 421 348 402 Q378 394 376 359 L366 182 Q362 158 346 146Z" fill="#d1e1cb"/>
+    <path d="M151 252 Q198 232 246 253 T361 250 L367 356 Q370 383 345 390 Q252 407 169 391 Q146 385 146 357Z" fill="#e88e84" stroke="none"/>
+    <path d="M158 116 Q251 101 352 117 L353 150 Q251 162 157 148Z" fill="#64b4bb"/>
+    <path d="M171 126 Q248 116 339 129" stroke="#e8f4df" stroke-width="5"/>
+    <path d="M158 279 Q248 267 357 281 L352 353 Q249 366 156 352Z" fill="#fff8e9" stroke="#b4ab8e" stroke-width="5"/>
+    <path d="M170 182 L164 232 M159 364 L160 375" stroke="#fffdf4" stroke-width="10"/>
+    <path d="M223 291 L223 331 M223 293 L280 281 L280 320" stroke="#294c59" stroke-width="8"/>
+    <ellipse cx="209" cy="333" rx="16" ry="11" fill="#64b4bb" stroke-width="5"/>
+    <ellipse cx="266" cy="322" rx="16" ry="11" fill="#e88e84" stroke-width="5"/>
+    <path d="M209 211 Q216 201 225 210 M283 210 Q291 200 299 209 M236 227 Q254 242 272 225" stroke-width="7"/>
+    <path d="M378 201 Q396 188 403 166 M115 202 Q97 191 92 171" stroke="#95b3a0" stroke-width="6"/>
+  </g>
+</svg>

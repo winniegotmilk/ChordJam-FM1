@@ -1,0 +1,13 @@
+# Chord Jam FM-1: the feel dials on pop: as written, the whole band simpler, busier, softer, louder (14 s each) (SPEAKER flat: a line recording)
+60 btn 2
+100 btn 2
+140 enc 5 1
+180 btn 8
+300 btn 12
+14000 btn 7
+14100 enc 4 -14
+28000 enc 4 28
+42000 enc 4 -14
+42100 enc 3 -14
+56000 enc 3 28
+70000 end

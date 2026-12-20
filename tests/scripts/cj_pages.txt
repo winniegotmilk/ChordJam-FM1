@@ -1,0 +1,60 @@
+# Chord Jam FM-1: every page (ENV 4, FX 2, LFO 5, GLO 7, ARP 10; HOME 8), the band playing
+300 btn 12
+1000 btn 4
+1500 shot
+1600 btn 4
+2000 shot
+2100 btn 8
+2200 btn 2
+2300 enc 2 4
+2400 enc 4 12
+2600 shot
+2700 btn 2
+2800 enc 2 6
+3000 shot
+3100 btn 8
+3200 btn 5
+3300 enc 3 -10
+3600 shot
+3700 btn 5
+4000 shot
+4100 btn 8
+4200 btn 7
+4300 enc 2 1
+4400 enc 3 6
+4450 enc 4 -8
+4500 enc 2 1
+4550 enc 4 10
+4600 enc 2 1
+5000 shot
+5100 btn 7
+5500 shot
+5600 btn 7
+5700 enc 5 2
+5800 shot
+5900 btn 7
+6000 shot
+6100 btn 8
+6200 btn 10
+6300 keys 0x4
+6350 keys 0
+6400 enc 2 6
+6450 keys 0x22
+6500 keys 0
+7000 shot
+7100 btn 10
+7200 enc 2 -4
+7300 keys 0x10
+7350 keys 0
+7400 enc 4 3
+8000 shot
+8100 btn 10
+8200 enc 2 2
+8300 keys 0x100
+8350 keys 0
+9000 shot
+9100 btn 8
+9500 shot
+9600 btn 8
+10200 shot
+11000 end

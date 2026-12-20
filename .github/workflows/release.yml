@@ -1,0 +1,19 @@
+# Chord Jam FM-1: a tag vX.Y.Z builds the package on GitHub from this source, signs it and publishes the release
+# (the Firmware Hub's shared build workflow: thefirmwarehub.com/kb, "How to sign your release"). The hub then shows
+# "Built from source on GitHub" on the card. One digit each in the version (v0.1.0).
+# The test line runs Dinghy's update-path tests on the package just built.
+name: release
+on:
+  push:
+    tags: ["v*"]
+jobs:
+  build:
+    uses: zvenson/fm1-build/.github/workflows/build.yml@v1
+    permissions:
+      contents: write        # the release
+      id-token: write        # the signing certificate
+      attestations: write    # the attestation
+    with:
+      build: ./build.sh --release "${GITHUB_REF_NAME#v}"
+      packages: build/chordjam-*.fwsc
+      test: sh tests/run_update_tests.sh "build/chordjam-${GITHUB_REF_NAME#v}.fwsc"

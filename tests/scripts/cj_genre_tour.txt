@@ -1,0 +1,18 @@
+# Chord Jam FM-1: the 12 genres, 12 s each (each with its first groove's band, as a song) (SPEAKER flat: a line recording)
+60 btn 2
+100 btn 2
+140 enc 5 1
+180 btn 8
+300 btn 12
+12300 enc 6 1
+24300 enc 6 1
+36300 enc 6 1
+48300 enc 6 1
+60300 enc 6 1
+72300 enc 6 1
+84300 enc 6 1
+96300 enc 6 1
+108300 enc 6 1
+120300 enc 6 1
+132300 enc 6 1
+144300 end

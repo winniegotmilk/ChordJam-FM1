@@ -1,0 +1,16 @@
+920 bars, 36485 events
+  pop        80 bars  drums  1054  bass  384  chords   788  the band's tune  114  ok
+  rock       88 bars  drums  1370  bass  704  chords  2112  the band's tune  256  ok
+  ballad     48 bars  drums    96  bass  104  chords   243  the band's tune  101  ok
+  funk       72 bars  drums  1685  bass  352  chords   737  the band's tune   71  ok
+  hip hop    64 bars  drums   776  bass  168  chords   375  the band's tune   75  ok
+  bossa      88 bars  drums  1284  bass  328  chords   729  the band's tune  259  ok
+  reggae     56 bars  drums   573  bass  145  chords   384  the band's tune   41  ok
+  house      88 bars  drums  1208  bass  362  chords   930  the band's tune  138  ok
+  disco      88 bars  drums  1496  bass  618  chords   320  the band's tune  129  ok
+  jazz       96 bars  drums  1051  bass  386  chords   624  the band's tune  251  ok
+  country    80 bars  drums  1172  bass  205  chords  1016  the band's tune  133  ok
+  blues      72 bars  drums   931  bass  568  chords  1104  the band's tune  107  ok
+the band's tune: 1675 notes, 0 outside the chord and the key, 0 a half step from a chord tone the key does not have
+the bass: 4324 notes, 51 walking in from a half step below, 0 elsewhere outside the chord and the key
+BAND CHECK: PASS

@@ -1,0 +1,102 @@
+== M-UPGRADE entry (FM-1)
+handshake answered                                   ok
+identity frame is FM-1_900                           ok
+recovery identity is distinct from a successful normal boot ok
+  23 requests
+session commits                                      ok
+headers + loader + confirm, no head reads            ok
+staged body == the package's loader                  ok
+LOADER.BIN head CRC                                  ok
+record at the area end - 256 == RAM record           ok
+parm identity ota-FM-1_015, zero to +0x27            ok
+record CRC / type / magic / ota_addr                 ok
+nothing written outside the staging area             ok
+boot cleanup erases the area                         ok
+second boot: nothing to do                           ok
+host gone -> no commit, area clean                   ok
+no 'success' -> -13, no commit, area clean           ok
+ota test passed
+== the update loader's screen
+ldr_screen: UPDATE MODE: the name in its colour, the status, the hub's address in lila, 20 segments off ok
+ldr_screen: only the screen's colours, the background the hub's                                    ok
+ldr_screen: the waiting light: always one segment, every one reached, there and back again         ok
+ldr_screen: its afterglow: one segment halfway, next to the light                                  ok
+ldr_screen: WRITING at 50 %: 10 segments lit, the rest off, "50%" under them, the light stopped    ok
+ldr_screen: no waiting light once it writes                                                        ok
+ldr_screen: done: all 20 lit                                                                       ok
+ldr_screen: a second write starts over (25 %: 5 segments)                                          ok
+ldr_screen: UPDATE FAILED: the segments off, no percent, the way out                               ok
+ldr_screen: every letter in the loader's font, nothing outside the panel, only the screen's colours ok
+ldr_screen test passed
+== the update loader: another app -> this build
+  rc 0, 1180 requests, 88 sector erases
+install completes                                        ok
+app area == the new package's flash.bin                  ok
+flash head [0, 0x4000) untouched                         ok
+finish asked (0xF0000000)                                ok
+update record cleared (RAM + flash)                      ok
+no write outside the allowed windows                     ok
+re-run with the same package erases nothing              ok
+foreign key / damaged app head refused, nothing erased   ok
+a byte damaged once: caught by the CRC, fixed by a 2nd pass ok
+a damaged package: refused after 3 passes, the record stays ok
+... also when the damage is in the head                  ok
+no "success" from the host: the record stays             ok
+... and the next session finishes                        ok
+  1480 power cuts (one at each of the 1480 flash operations), each followed by a second session;
+  1 of them after the app area was complete (in the record's own erase)
+power lost at any flash operation: head intact, record kept until the app is whole, resume finishes ok
+  24 cable pulls (every 50th of 1180 requests), each followed by a second session
+cable pulled at any point: the loader gives up, the record stays, resume finishes ok
+unknown flash chip: nothing written, record dropped      ok
+protected ranges untouched (SMK: BTIF, USRTRIM, USR, key_mac) ok
+loader test passed
+== the installer
+pack7 / unpack7 round trip                                       ok
+response: header, address, data, checksum                        ok
+product_of / logical_image (synthetic)                           ok
+install: running -> loader -> Felucca (11 reads)                 ok
+install: an FM-1 under CLIPPER (port 'Clipper') -> found, SLOOP installed ok
+install: device already in update mode -> finishes the write     ok
+install: answer no -> nothing sent but the handshake             ok
+--info: identity of the connected FM-1                           ok
+--info: device in update mode                                    ok
+no FM-1 port -> exit 3, lists the MIDI inputs                    ok
+--port that matches nothing -> exit 3                            ok
+--port picks a port the default match skips                      ok
+unplugged in step 1 -> exit 4 'lost', nothing written            ok
+unplugged during the write -> exit 4 at once                     ok
+loader stops answering -> exit 4 after the idle time             ok
+read past the package -> exit 4                                  ok
+another identity after the restart -> exit 6                     ok
+another model -> exit 6, nothing sent                            ok
+another firmware's update loader -> exit 6, nothing sent         ok
+no loader after step 1 -> exit 5                                 ok
+package without the loader marker -> exit 2, no MIDI             ok
+... installs with --force                                        ok
+damaged package (a file's CRC) -> exit 2, no MIDI                ok
+not a package -> exit 2                                          ok
+missing file -> exit 2                                           ok
+port names: SMK-37 Pro ports probed, FM-1 too, other gear not    ok
+own loader: ota-SMK-37 Pro_9XX / ota-FM-1_9XX, not the stock ones ok
+identity SMK-37 Pro_016 parses (model SMK-37 Pro, the space kept) ok
+36 blocks (synthetic): detected, logical image valid             ok
+... a fixed 20-block deinterleave of it fails the CRCs           ok
+20 blocks with a 0x7D data byte at the 21st marker (seed 135): falls back to 20 ok
+install on an SMK-37 Pro: running -> loader -> SMK-37 Pro_900    ok
+SMK in SLOOP's update mode -> finishes the write                 ok
+SMK in the stock loader -> exit 6, nothing sent                  ok
+FM-1 package on an SMK-37 Pro -> exit 6 (wrong model), nothing sent ok
+FM-1 package on an SMK in SLOOP's update mode -> exit 6 (wrong model), nothing sent ok
+SMK package on an FM-1 -> exit 6, nothing sent                   ok
+stock SMK-37 Pro packages: skipped (SMK_STOCK_DIR not set)
+logical image vs fm1pkg.js: skipped (needs node, web/fm1pkg.js and build/dinghy.fwsc; Dinghy has no web/)
+models: SMK-37 Pro / Elite / MKE-P37 / Starrykey are one keyboard, FM-1 is another ok
+port names: every SMK model and every port firmware probed       ok
+device identity STARRYKEY-37 PLAY_016: all 21 characters         ok
+device identity: the text ends at the first NUL                  ok
+36-block package with a 21-character identity: read in full      ok
+20-block package: the identity stops at 20 characters (the stock V015 layout) ok
+36-block package with a short identity: unchanged                ok
+install tests passed
+UPDATE TESTS PASSED

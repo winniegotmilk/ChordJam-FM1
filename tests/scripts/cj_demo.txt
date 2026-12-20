@@ -1,0 +1,46 @@
+# Chord Jam FM-1 host demo: chords by hand, the band, a genre change, the dice, endless mode, the melody.
+# Buttons: 2 FX 4 ENV 5 LFO 6 EDIT 7 GLO 8 HOME 9 SAVE 11 SEQ 12 PLAY 13 REC. Encoders: 0 SELECT 1 ALGORITHM 2..5 KNOB1..4 6 PRESETS.
+# 1. stopped: C, then Am7 (D4 + F#3 for the 7th)
+300 keys 0x1
+800 shot
+1000 keys 0
+1100 keys 0x202
+1600 shot
+1800 keys 0
+# 2. the band plays the island (pop, I V vi IV)
+2000 btn 12
+4500 shot
+# 3. genre: two clicks of PRESETS -> ballad -> funk (its groove, sound, tempo and a progression of its own)
+6000 enc 6 3
+9000 shot
+# 4. the dice: another funk progression
+11000 btn 6
+12500 shot
+# 5. a melody over it, on the scale (upper keys)
+13000 keys 0x1000
+13300 keys 0x4000
+13600 keys 0x10000
+13900 keys 0x40000
+14200 keys 0
+# 6. endless: genre bossa (7 clicks back from funk = ... ), endless on; new islands follow by themselves
+15000 enc 6 2
+15500 btn 11
+17000 shot
+30000 shot
+# 7. the pages while it plays: SOUND (chords -> strings), EFFECTS (more reverb), MIX, GLOBAL; HOME
+31000 btn 4
+31500 enc 2 4
+32500 shot
+33000 btn 2
+33300 enc 2 6
+34000 shot
+34500 btn 5
+35000 shot
+35500 btn 7
+36000 shot
+36500 btn 8
+42000 shot
+# 8. stop; it saves by itself 3 s later
+44000 btn 12
+48000 shot
+48500 end

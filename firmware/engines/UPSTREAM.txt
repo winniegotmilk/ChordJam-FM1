@@ -1,0 +1,1 @@
+Felucca-Engines 1fa016b9702a76e2767b2bd9f108333f7c46e592 (https://github.com/hugelton/Felucca-Engines, MIT): felucca_engine.h dsp.c eng_wheel.c eng_analog.c eng_phase.c eng_lofi.c eng_trio.c, unchanged

@@ -1,0 +1,13 @@
+# Chord Jam FM-1: the tune on a looping island (the arranger off), pass after pass: pop, then bossa, then blues (SPEAKER flat: a line recording)
+60 btn 2
+100 btn 2
+140 enc 5 1
+180 btn 8
+400 btn 7
+450 btn 7
+500 enc 2 -1
+600 btn 8
+1000 btn 12
+75000 enc 6 5
+150000 enc 6 6
+225000 end

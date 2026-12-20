@@ -1,0 +1,23 @@
+# The screen's life: the splash, the help map (HOME), sparkles on a chord change, notes floating up from the melody,
+# the beat dots and the bar's line, the boat, the pages' halves.
+600 shot
+3000 btn 8
+3300 shot
+3600 btn 8
+4000 enc 6 3
+4200 btn 12
+6390 shot
+8000 keys 0x1000
+8080 keys 0x4000
+8160 keys 0x10000
+8240 keys 0x40000
+8320 keys 0x100000
+8400 keys 0
+8560 shot
+12000 btn 11
+12100 shot
+14000 btn 4
+14300 shot
+16000 btn 8
+26000 shot
+26500 end

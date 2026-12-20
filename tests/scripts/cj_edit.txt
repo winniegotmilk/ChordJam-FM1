@@ -1,0 +1,36 @@
+# Chord Jam FM-1: the FEEL page and the pattern pages. Buttons: 7 GLO 8 HOME 10 ARP 12 PLAY. Encoders 2..5 KNOB1..4.
+300 btn 12
+# FEEL: the whole band busier and louder, more fills
+3000 btn 7
+3200 enc 4 8
+3400 enc 3 6
+3600 enc 5 8
+4000 shot
+# the drums' pattern: the snare on steps 3 and 11 of bar 1, a loud kick on 7
+9000 btn 8
+9200 btn 10
+9400 keys 0x4
+9500 keys 0
+9600 keys 0x400
+9700 keys 0
+9800 enc 2 -1
+9900 enc 3 1
+10000 keys 0x40
+10100 keys 0
+10500 shot
+# the bass page: a fifth on step 5, two 16ths longer
+12000 btn 10
+12200 enc 2 1
+12300 keys 0x10
+12400 keys 0
+12500 enc 4 2
+13000 shot
+# the chords page
+15000 btn 10
+15200 keys 0x1
+15300 keys 0
+16000 shot
+17000 btn 10
+17500 shot
+20000 btn 9
+24000 end

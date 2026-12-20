@@ -1,0 +1,1 @@
+Dinghy upstream: https://github.com/zvenson/dinghy commit 92f17b28f2d05f2f78fd1b160b58475d518902c8 (v0.6)

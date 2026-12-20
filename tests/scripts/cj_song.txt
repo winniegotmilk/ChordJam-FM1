@@ -1,0 +1,10 @@
+# Chord Jam FM-1: one island as a song (pop), then the genre's next grooves (KNOB 3), each with its own band (SPEAKER flat: a line recording)
+60 btn 2
+100 btn 2
+140 enc 5 1
+180 btn 8
+300 btn 12
+72000 enc 4 1
+90000 enc 4 2
+108000 enc 4 3
+126000 end

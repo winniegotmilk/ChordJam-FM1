@@ -1,0 +1,9 @@
+# Chord Jam FM-1: endless from a funk jam, variety 3 (5 minutes) (SPEAKER flat: a line recording)
+60 btn 2
+100 btn 2
+140 enc 5 1
+180 btn 8
+200 enc 6 3
+400 btn 11
+600 btn 12
+300600 end

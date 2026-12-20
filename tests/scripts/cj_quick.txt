@@ -1,0 +1,14 @@
+# held chords (stopped): C (key F3), then Am (A3+... key 4? no: degree vi = D4 = key 9)
+300 keys 0x1
+900 shot
+1200 keys 0
+1300 keys 0x200
+1800 shot
+2100 keys 0
+# the band
+2400 btn 12
+4000 shot
+6500 shot
+9000 shot
+11000 btn 12
+11500 end
