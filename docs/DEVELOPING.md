@@ -12,7 +12,7 @@ Rules of the chip: integers only, no float, no 64-bit division (`cj_div.h`).
 ```sh
 tools/get_toolchain.sh                      # JieLi's toolchain into ~/.jieli (from pkgman.jieliapp.com)
 git clone --depth 1 --branch AC79NN_SDK_V1.2.1_2023-12-13 https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK.git ~/fw-AC79_AIoT_SDK
-./build.sh --release 0.1.0                  # -> build/chordjam-0.1.0.fwsc, identity FM-1_951
+./build.sh --release 0.1.1                  # -> build/chordjam-0.1.1.fwsc, identity FM-1_251
 ```
 
 - Three files of the SDK go into the package (`uboot.boot`, `cfg_tool.bin`, `cfg/eq_cfg_hw.bin`); a sparse checkout
@@ -20,19 +20,20 @@ git clone --depth 1 --branch AC79NN_SDK_V1.2.1_2023-12-13 https://gitee.com/Jiel
 - The toolchain is Linux x86-64. Elsewhere `tools/build.py` runs it in Docker (on an Apple Silicon Mac: Colima with
   Rosetta, `colima start --vm-type vz --vz-rosetta`; `colima stop` when done).
 - Python 3 with Pillow.
-- The version is one digit each (`0.1.0`) and shows on the start screen. The identity is fixed in `tools/build.py`
-  (`BOARD_PREFIX`): `FM-1_951` for every version. It has the form `FM-1_9NN` on purpose: the Firmware Hub and
-  `tools/fm1_install.py` resume a cut-off update only for loaders that answer `ota-FM-1_9NN`.
+- The version is one digit each (`0.1.1`) and shows on the start screen. The identity is fixed in `tools/build.py`
+  (`BOARD_PREFIX`): `FM-1_251` for every version, a number no other firmware on the Firmware Hub used when it was
+  chosen. The update loader answers `ota-FM-1_900` whatever the identity is, which is what the hub and
+  `tools/fm1_install.py` look for to resume a cut-off update.
 - The build stops if Dinghy's checks fail: image size (581,564 B), RAM (96 KiB of .data + .bss), no calls from RAM
   code into flash, register access only in `hal/`.
-- On GitHub, a tag `v0.1.0` builds, signs and publishes the release (`.github/workflows/release.yml`, the hub's
+- On GitHub, a tag `v0.1.1` builds, signs and publishes the release (`.github/workflows/release.yml`, the hub's
   shared `zvenson/fm1-build`). Not run yet at the time of writing.
 
 ## Install from a computer
 
 ```sh
 python3 -m venv ~/.fm1venv && ~/.fm1venv/bin/pip install mido python-rtmidi
-~/.fm1venv/bin/python tools/fm1_install.py build/chordjam-0.1.0.fwsc
+~/.fm1venv/bin/python tools/fm1_install.py build/chordjam-0.1.1.fwsc
 ```
 
 It shows the package, asks before it writes, and checks the identity the FM-1 answers with afterwards. An FM-1 left
@@ -43,7 +44,7 @@ in update mode by a cut-off install is found and finished.
 ```sh
 tests/run_chordjam.sh                       # host: build/host/demo.wav and the screens (tests/scripts/cj_demo.txt)
 python3 tests/band_check.py                 # host: all 96 progressions: every genre plays, the tune sings, in key
-tests/run_update_tests.sh build/chordjam-0.1.0.fwsc   # Dinghy's update-path tests on the package
+tests/run_update_tests.sh build/chordjam-0.1.1.fwsc   # Dinghy's update-path tests on the package
 FM1_EMU_DIR=... FM1_CHIPTEST=... tests/emu_proof.sh   # fm1-chiptest on both chips, emulator screens, audio time
 FM1_EMU_DIR=... tests/emu_upgrade.sh OLD.fwsc NEW.fwsc   # one package's settings and patterns under another
 python3 tools/balance.py A.wav B.wav        # loudness and octave bands of two recordings
@@ -71,25 +72,25 @@ The Firmware Hub lists only what was tried on a real FM-1 with the very file of 
 1. Install it from the official V15, and from another custom firmware. Both end with Chord Jam running and the hub
    naming it after Connect.
 2. Leave it again: with Chord Jam running, install another firmware from the hub.
-3. USB: the FM-1 shows as a MIDI device (named Felucca) and the hub reads `FM-1_951`.
+3. USB: the FM-1 shows as a MIDI device (named Felucca) and the hub reads `FM-1_251`.
 4. (Dinghy's list also has: unplug once during Writing, plug in again, install again. Not done for this firmware
    on a real FM-1: see "A cut-off update" below for what was simulated instead.)
 5. Settings and patterns saved before a restart are still there.
 
-## Results for 0.1.0
+## Results for 0.1.1
 
 All on the author's computer, in host mode and emulation.
 
 | | Result |
 | --- | --- |
-| Build (`./build.sh --release 0.1.0`) | Dinghy's checks all ok. Image 407,400 B of 581,564; RAM 58,896 B of 98,304; identity FM-1_951 ([test-results/build.txt](test-results/build.txt); sha256 of the package in [test-results/SHA256.txt](test-results/SHA256.txt)). |
+| Build (`./build.sh --release 0.1.1`) | Dinghy's checks all ok. Image 407,400 B of 581,564; RAM 58,896 B of 98,304; identity FM-1_251 ([test-results/build.txt](test-results/build.txt); sha256 of the package in [test-results/SHA256.txt](test-results/SHA256.txt)). |
 | Band check (`tests/band_check.py`) | PASS over all 96 progressions (920 bars): in each of the 12 genres drums, bass, chords and the band's own tune sound; of the tune's 1,675 notes none is outside the bar's chord and the key, none a half step from a chord tone the key does not have; of 4,324 bass notes 51 walk in from a half step below and none is elsewhere outside the chord and the key ([test-results/band-check.txt](test-results/band-check.txt)). |
 | Host recordings | The song, the 12 genres, the feel dials, endless for 5 minutes, the tune on a looping island, the pages: no sample at full scale in any of them. |
 | Update path (`tests/run_update_tests.sh`) | Dinghy's M-UPGRADE entry, loader screen, loader install over another app and installer tests: all pass on this package ([test-results/update-tests.txt](test-results/update-tests.txt)). |
 | A cut-off update (`tests/ldr_test.c`, in the update tests) | The update loader's code against a simulated flash, this package over another app: the power cut half way through each of its 1,480 flash operations (a half-erased sector, a half-written page), and the cable pulled at 24 points. Every time the first 16 KiB were untouched, the update record stayed until the app area was whole, and a second session finished with the app area equal to the package. **On a computer only**: the emulator does not run the loader, and no real FM-1 was unplugged. Whether the FM-1's start code starts the loader again after a real power loss rests on the platform, not on a test here. |
 | fm1-chiptest | **ALL PASS**: boot, save and reboot on p25q80 and uc25hq80; nothing is written at boot ([test-results/emulator.txt](test-results/emulator.txt)). |
 | Audio time (emulator, UC25HQ80) | The heaviest case found (the whole band busier and louder, endless, a held chord, two melody notes, a pattern page open): 30.4 % of the processor in the audio interrupt, worst block 2,236 us of 5,805 ([the GLOBAL page](test-results/emulator-global-page.png), "d"). Funk with FEEL louder and busier: 31.9 %. |
-| Another firmware's data in the store (`tests/emu_upgrade.sh`) | With settings and patterns saved by a build that marks them differently, 0.1.0 boots on both chips with its own defaults and "the groove's" patterns, and writes nothing until the first save. |
+| Another firmware's data in the store (`tests/emu_upgrade.sh`) | With settings and patterns saved by a build that marks them differently, 0.1.1 boots on both chips with its own defaults and "the groove's" patterns, and writes nothing until the first save. |
 | On a real FM-1 | Not yet with this file: the list under "Before a release". |
 
 ## The store

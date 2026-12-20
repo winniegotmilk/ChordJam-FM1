@@ -13,9 +13,4 @@ cpu0: 30.4% in an ISR, 1.4% nested (76.4 M ISR instructions per emulated s)
 time 24000 ms, 242112 interrupts, 4107 audio halves (1051392 samples)
 funk, busier: cpu0: 31.9% in an ISR, 1.5% nested (80.0 M ISR instructions per emulated s)
 flash: 8 erases / programs
-flash before the power cycle 3b27940e8843a30c, after 3b27940e8843a30c (the same: nothing written at boot)
-screen -> build/emu/lcd_14000.png
-screen -> build/emu/lcd_22000.png
-screen -> build/emu/lcd_23500.png
-screen -> build/emu/lcd_6000.png
-screen -> build/emu/after_power_cycle.png
+flash before the power cycle 35af9930149d48cf, after 35af9930149d48cf (the same: nothing written at boot)

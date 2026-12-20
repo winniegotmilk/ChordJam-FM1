@@ -1,4 +1,4 @@
   ok    .ram_text: 916 insns, no calls
   ok    image 407400 B of 581564; RAM .data+.bss 58896 B of 98304; pool 236144 B of 344064
   ok    register access: hal/ only (src/, loader/ clean)
-package  build/chordjam-0.1.0.fwsc  612237 B, identity FM-1_951
+package  build/chordjam-0.1.1.fwsc  612237 B, identity FM-1_251

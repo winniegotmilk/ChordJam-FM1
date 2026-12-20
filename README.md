@@ -35,19 +35,19 @@ It is built on [Dinghy](https://github.com/zvenson/dinghy) by zvenson, which sta
 
 ## Install
 
-**0.1.0 is a pre-release.** It has run on a computer and in emulation of both flash chips. It has not yet been tried
+**0.1.1 is a pre-release.** It has run on a computer and in emulation of both flash chips. It has not yet been tried
 on a real FM-1, and it is not on the [FM-1 Firmware Hub](https://thefirmwarehub.com) yet. If you install it now, you
 are among the first: have the way back ready (below).
 
-1. Download `chordjam-0.1.0.fwsc` from this repository's
+1. Download `chordjam-0.1.1.fwsc` from this repository's
    [Releases](https://github.com/winniegotmilk/ChordJam-FM1/releases).
 2. Connect the FM-1 by USB and switch it on.
-3. On a computer: `python3 tools/fm1_install.py chordjam-0.1.0.fwsc` (it needs `mido` and `python-rtmidi`, shows
+3. On a computer: `python3 tools/fm1_install.py chordjam-0.1.1.fwsc` (it needs `mido` and `python-rtmidi`, shows
    the package and asks before it writes). Do not unplug while it writes. The FM-1 restarts into Chord Jam; the
    start screen shows the version.
 
 It is built for both flash chips: the first units' Puya P25Q80 (0x856014) and the UC25HQ80 (0xB36014) of units sold
-since autumn 2026. The package answers as `FM-1_951`; over USB the FM-1 shows as a MIDI device named Felucca, as Dinghy
+since autumn 2026. The package answers as `FM-1_251`; over USB the FM-1 shows as a MIDI device named Felucca, as Dinghy
 and Felucca do.
 
 **If an update is cut off** (cable pulled, power lost): the update loader writes only the app area. It never
@@ -112,7 +112,7 @@ voices too).
 
 ## Status and limits
 
-- Beta. 0.1.0 was run on a computer (host mode) and in emulation on both flash chips; the tests and their results
+- Beta. 0.1.1 was run on a computer (host mode) and in emulation on both flash chips; the tests and their results
   are in [docs/DEVELOPING.md](docs/DEVELOPING.md).
 - FM-1 only. Dinghy's SMK-37 layer is in the tree, but Chord Jam has not been built or tried for the SMK-37.
 - Four-four only.
@@ -123,7 +123,7 @@ voices too).
 
 ```sh
 tools/get_toolchain.sh        # JieLi's toolchain, once
-./build.sh --release 0.1.0    # -> build/chordjam-0.1.0.fwsc
+./build.sh --release 0.1.1    # -> build/chordjam-0.1.1.fwsc
 tests/run_chordjam.sh         # on your computer: the screens as PNG and the band as a WAV
 ```
 

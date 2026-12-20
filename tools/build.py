@@ -55,13 +55,13 @@ SDK_SHA256 = {
 }
 
 BOARD = "fm1"                       # fm1 (default) or smk37: BOARD env or --board
-BOARD_PREFIX = {"fm1": "FM-1_951", "smk37": "SMK-37 Pro_951"}   # Chord Jam FM-1: one fixed identity for every version (FM-1_9NN so that web installers resume a cut-off update)
+BOARD_PREFIX = {"fm1": "FM-1_251", "smk37": "SMK-37 Pro_251"}   # Chord Jam FM-1: one fixed identity for every version (the update loader answers ota-FM-1_900 whatever this is)
 BOARD_DEFS = {"fm1": [], "smk37": ["-DBOARD_SMK37=1"]}
 MODELS = {"pro": "SMK-37 Pro", "elite": "SMK-37 Elite", "mke": "MKE-P37"}   # smk37: one keyboard, three names
 DATA_FAMILY = "CJAM"              # the SMK store's owner tag (store.h): 1..7 of A-Z 0-9. Your fork: your own
 SCREEN_NAME = "CHORD JAM"              # the update loader's screen (FM-1, ldr_screen.c): the name and its colour (RGB565)
 SCREEN_COLOUR = 0xEC8F              # coral, #EE9379 (Chord Jam)
-PRODUCT = "FM-1_951"                # fixed (OUR_LOADER in the installers wants FM-1_9NN)
+PRODUCT = "FM-1_251"                # fixed
 VERSION = None                      # APP_VER for release builds
 
 
@@ -298,7 +298,7 @@ def mmio_check():
 def main():
     global PRODUCT, VERSION, BOARD, APP_SLOT
     ap = argparse.ArgumentParser()
-    ap.add_argument("--release", metavar="X.Y", help="release build: version string X.Y or X.Y.Z on the start screen (the identity stays FM-1_951)")
+    ap.add_argument("--release", metavar="X.Y", help="release build: version string X.Y or X.Y.Z on the start screen (the identity stays FM-1_251)")
     ap.add_argument("--board", choices=sorted(BOARD_PREFIX), default=None,
                     help="target board: fm1 (default) or smk37 (default: $BOARD, else fm1)")
     ap.add_argument("--model", choices=sorted(MODELS), default=None,
