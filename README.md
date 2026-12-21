@@ -14,8 +14,39 @@ It is built on [Dinghy](https://github.com/zvenson/dinghy) by zvenson, which sta
 [Felucca](https://github.com/hugelton/Felucca) by Leo Kuroshita (Hügelton Instruments) and
 [SLOOP](https://github.com/isod89/sloop-fm1) by isod89; most of the synthesis is Felucca's. See [Credits](#credits).
 
-> **Beta (0.1.x).** A hobby project, shared as it is. It works and it is not finished: expect rough edges, and tell
-> me what you find in this repository's issues.
+<p align="center"><img src="docs/screens/tour.png" width="820" alt="Four screens: the band playing a bossa, a melody over it, endless mode, a drum pattern page"></p>
+
+**Hello!** I made this for fun, to see how far a little jam band could go on the FM-1, and it turned out to be a
+nice thing to noodle with. If you try it, I would love to hear what you played, what made you smile and
+what got in your way: this repository's [issues](https://github.com/winniegotmilk/ChordJam-FM1/issues) are open for
+all of it. Have fun!
+
+> **Beta (0.1.x).** A hobby project, shared as it is. It works and it is not finished: expect rough edges.
+
+## Your first minute
+
+The pictures are the firmware's own screens, drawn on a computer by the same code that runs on the FM-1.
+
+<table>
+<tr>
+<td width="33%" valign="top"><img src="docs/screens/01-start.png" width="240" alt="Start screen"><br><b>1. Switch it on.</b> The start screen shows the version, then the jam screen opens: pop in C major, the band waiting.</td>
+<td width="33%" valign="top"><img src="docs/screens/03-band-bossa.png" width="240" alt="The band playing a bossa"><br><b>2. Pick a genre and start the band.</b> Turn <b>PRESETS</b> (the big knob) to a genre, press <b>PLAY</b>. The big letter is the chord now, the strip below is the island of chords, one fruit for each.</td>
+<td width="33%" valign="top"><img src="docs/screens/04-chord-key.png" width="240" alt="A chord key takes over"><br><b>3. Play chords.</b> The lower keys are the chords of the key. Hold one and the band follows you; let go and it returns to the island. With the band stopped, a chord key starts it for as long as you hold.</td>
+</tr>
+<tr>
+<td valign="top"><img src="docs/screens/05-melody.png" width="240" alt="A melody on the upper keys"><br><b>4. Play a melody.</b> The upper keys are the scale, so every note fits. <b>OCT- / OCT+</b> move it; while a key is down, KNOB 1 bends the note and KNOB 2 adds vibrato.</td>
+<td valign="top"><img src="docs/screens/06-dice.png" width="240" alt="The dice rolled another progression"><br><b>5. Roll a progression.</b> <b>EDIT</b> is the dice: another set of chords from the genre. ALGORITHM walks through all eight, one by one.</td>
+<td valign="top"><img src="docs/screens/07-endless.png" width="240" alt="Endless mode"><br><b>6. Let it run.</b> <b>SEQ</b> is endless mode: the band goes on by itself with new chords and grooves. SEQ again gives your jam back.</td>
+</tr>
+<tr>
+<td valign="top"><img src="docs/screens/02-map.png" width="240" alt="The map of the panel"><br><b>Lost?</b> <b>HOME</b> on the jam screen shows this map of the panel. Any button closes it.</td>
+<td valign="top"><img src="docs/screens/08-sound-page.png" width="240" alt="The sound page"><br><b>Change the band.</b> <b>ENV</b> opens the sounds, FX the effects, LFO the mix, GLO the feel. The four knobs set the four rows.</td>
+<td valign="top"><img src="docs/screens/09-pattern-page.png" width="240" alt="A drum pattern page"><br><b>Write your own beat.</b> <b>ARP</b> opens the pattern pages: the 16 lower keys are the steps of the bar, a tap writes or clears one.</td>
+</tr>
+</table>
+
+Then try KNOB 3 on the jam screen (the genre's other grooves, each with its own band), KNOB 4 for the tempo and
+SELECT for the key. Everything else is in [Controls](#controls).
 
 ## What is in it
 
@@ -35,11 +66,10 @@ It is built on [Dinghy](https://github.com/zvenson/dinghy) by zvenson, which sta
 
 ## Install
 
-**0.1.1 is a pre-release.** It has run on a computer, in emulation of both flash chips, and on one real FM-1
-(a UC25HQ80 unit): installed over two other firmwares, among them Felucca 1.8.5, and replaced again by Felucca and
-by another firmware. Not tried: installing it straight from the official M-VAVE firmware, a Puya P25Q80 unit, and a
-cut-off update on a real FM-1. It has had little playing time on hardware so far, and it is not on the
-[FM-1 Firmware Hub](https://thefirmwarehub.com) yet. Have the way back ready (below).
+**0.1.1 is a beta.** It has run on a computer, in emulation of both flash chips, and on one real FM-1
+(a UC25HQ80 unit), where it was installed over two other firmwares, among them Felucca 1.8.5, replaced again by
+Felucca and by another firmware, and played: it works there. Not tried: installing it straight from the official
+M-VAVE firmware, a Puya P25Q80 unit, and a cut-off update on a real FM-1. Have the way back ready (below).
 
 1. Download `chordjam-0.1.1.fwsc` from this repository's
    [Releases](https://github.com/winniegotmilk/ChordJam-FM1/releases).
@@ -114,7 +144,8 @@ voices too).
 
 ## Status and limits
 
-- Beta. 0.1.1 was run on a computer (host mode), in emulation on both flash chips and on one real FM-1; the tests
+- Beta. 0.1.1 was run on a computer (host mode), in emulation on both flash chips, and installed and played on one
+  real FM-1; the tests
   and their results, and what was not tried, are in [docs/DEVELOPING.md](docs/DEVELOPING.md).
 - FM-1 only. Dinghy's SMK-37 layer is in the tree, but Chord Jam has not been built or tried for the SMK-37.
 - Four-four only.

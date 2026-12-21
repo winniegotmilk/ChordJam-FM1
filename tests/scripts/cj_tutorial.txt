@@ -1,0 +1,39 @@
+# Chord Jam FM-1: the screens of the README's "first minute", from a fresh start.
+# Buttons: 2 FX 4 ENV 5 LFO 6 EDIT 7 GLO 8 HOME 9 SAVE 10 ARP 11 SEQ 12 PLAY 13 REC. Encoders: 0 SELECT 1 ALGORITHM 2..5 KNOB1..4 6 PRESETS.
+# 1. switched on: the start screen with the version
+500 shot
+# 2. the map of the panel (HOME on the jam screen); any button closes it
+600 btn 8
+1200 shot
+1300 btn 8
+# 3. a genre: PRESETS to bossa, then PLAY
+1500 enc 6 5
+2000 btn 12
+6000 shot
+# 4. a chord key takes the island over (A3 = the iii chord), then lets go
+7000 keys 0x10
+8000 shot
+8600 keys 0
+# 5. a melody on the upper keys
+9000 keys 0x1000
+9300 keys 0x4000
+9600 keys 0x10000
+10000 shot
+10300 keys 0
+# 6. the dice: another progression of the genre
+11000 btn 6
+13000 shot
+# 7. endless: the band goes on by itself
+14000 btn 11
+20000 shot
+21000 btn 11
+21500 btn 4
+22500 shot
+22600 btn 8
+22700 btn 10
+22800 keys 0x1
+22850 keys 0
+22900 keys 0x100
+22950 keys 0
+23500 shot
+24000 end
