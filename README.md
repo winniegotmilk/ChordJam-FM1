@@ -35,9 +35,11 @@ It is built on [Dinghy](https://github.com/zvenson/dinghy) by zvenson, which sta
 
 ## Install
 
-**0.1.1 is a pre-release.** It has run on a computer and in emulation of both flash chips. It has not yet been tried
-on a real FM-1, and it is not on the [FM-1 Firmware Hub](https://thefirmwarehub.com) yet. If you install it now, you
-are among the first: have the way back ready (below).
+**0.1.1 is a pre-release.** It has run on a computer, in emulation of both flash chips, and on one real FM-1
+(a UC25HQ80 unit): installed over two other firmwares, among them Felucca 1.8.5, and replaced again by Felucca and
+by another firmware. Not tried: installing it straight from the official M-VAVE firmware, a Puya P25Q80 unit, and a
+cut-off update on a real FM-1. It has had little playing time on hardware so far, and it is not on the
+[FM-1 Firmware Hub](https://thefirmwarehub.com) yet. Have the way back ready (below).
 
 1. Download `chordjam-0.1.1.fwsc` from this repository's
    [Releases](https://github.com/winniegotmilk/ChordJam-FM1/releases).
@@ -112,8 +114,8 @@ voices too).
 
 ## Status and limits
 
-- Beta. 0.1.1 was run on a computer (host mode) and in emulation on both flash chips; the tests and their results
-  are in [docs/DEVELOPING.md](docs/DEVELOPING.md).
+- Beta. 0.1.1 was run on a computer (host mode), in emulation on both flash chips and on one real FM-1; the tests
+  and their results, and what was not tried, are in [docs/DEVELOPING.md](docs/DEVELOPING.md).
 - FM-1 only. Dinghy's SMK-37 layer is in the tree, but Chord Jam has not been built or tried for the SMK-37.
 - Four-four only.
 - The speaker setting (MASTER: bass+) was set from a model of a small speaker, not measured on the real one.
