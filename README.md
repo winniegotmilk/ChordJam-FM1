@@ -68,8 +68,9 @@ SELECT for the key. Everything else is in [Controls](#controls).
 
 **0.1.1 is a beta.** It has run on a computer, in emulation of both flash chips, and on one real FM-1
 (a UC25HQ80 unit), where it was installed over two other firmwares, among them Felucca 1.8.5, replaced again by
-Felucca and by another firmware, and played: it works there. Not tried: installing it straight from the official
-M-VAVE firmware, a Puya P25Q80 unit, and a cut-off update on a real FM-1. Have the way back ready (below).
+Felucca and by another firmware, and played: it works there. The way to the official firmware and back was made
+too: from Chord Jam to the official V15 with the hub's button, and from V15 to Chord Jam again. Not tried: a Puya
+P25Q80 unit, and a cut-off update on a real FM-1. Have the way back ready (below).
 
 1. Download `chordjam-0.1.1.fwsc` from this repository's
    [Releases](https://github.com/winniegotmilk/ChordJam-FM1/releases).
